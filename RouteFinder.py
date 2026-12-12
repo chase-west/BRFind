@@ -62,7 +62,7 @@ def get_walking_distance_areas(G_walk, school_node, zone_geometry, max_walk_time
     # Create a buffer around walkable nodes
     walkable_points = [Point(G_walk.nodes[node]['x'], G_walk.nodes[node]['y']) for node in walkable_nodes]
     walkable_area = unary_union([point.buffer(0.002) for point in walkable_points])  # Adjust buffer to ensure 30min distance
-    
+
     # Get area that needs bus stops (zone minus walkable area)
     if isinstance(zone_geometry, MultiPolygon):
         needs_bus = MultiPolygon([geom for geom in zone_geometry.geoms if not geom.within(walkable_area)])
